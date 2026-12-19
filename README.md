@@ -177,4 +177,4 @@ https://opencode.ai/docs/.
 
 ## License
 
-MIT.
+[MIT](LICENSE) © 2026 Hendra Dwi Saputra
