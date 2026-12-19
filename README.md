@@ -1,7 +1,9 @@
 # Everything OpenCode
 
-Inspired by and ported from the everything-claude-code toolkit
-(agents, skills, hooks, commands, rules, MCP configs) to **OpenCode V2**, for
+Inspired by and ported from the
+[everything-claude-code](https://github.com/worldflowai/everything-claude-code)
+toolkit (agents, skills, hooks, commands, rules, MCP configs) to
+**OpenCode V2**, for
 people who live in OpenCode's `build`/`plan` agents and compose specialist
 subagents on top.
 
@@ -172,8 +174,9 @@ See [`docs/workflow.md`](docs/workflow.md) for the workflow guide.
 
 ## Background
 
-Source: the upstream toolkit. This repo targets OpenCode V2 per
-https://opencode.ai/docs/.
+Source: the upstream toolkit,
+https://github.com/worldflowai/everything-claude-code. This repo targets
+OpenCode V2 per https://opencode.ai/docs/.
 
 ## License
 
