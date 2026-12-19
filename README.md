@@ -180,4 +180,4 @@ OpenCode V2 per https://opencode.ai/docs/.
 
 ## License
 
-[MIT](LICENSE) © 2026 Hendra Dwi Saputra
+[MIT](LICENSE)
