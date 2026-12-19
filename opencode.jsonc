@@ -1,0 +1,132 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Always-on guidance (rules/).
+  // Loaded after AGENTS.md, in the order listed.
+  "instructions": [
+    "rules/agents.md",
+    "rules/security.md",
+    "rules/coding-style.md",
+    "rules/testing.md",
+    "rules/git-workflow.md",
+    "rules/performance.md",
+    "rules/patterns.md",
+    "rules/hooks.md"
+  ],
+
+  // Auto-format on edit (built in, no shell hooks).
+  "formatter": true,
+
+  // Automatic compaction: keep a recent tail, reserve 15% of the window.
+  "compaction": {
+    "auto": true,
+    "keep": { "tokens": 15000 },
+    "buffer": "15%"
+  },
+
+  "experimental": {
+    // todowrite tool for multi-step agent work.
+    "todo": true
+  },
+
+  "permissions": [
+    // V2 allows external_directory by default; restore the safer ask-first behavior.
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    // Pushes always need a human look first.
+    { "action": "shell", "resource": "git push *", "effect": "ask" },
+    { "action": "shell", "resource": "git push", "effect": "ask" }
+  ],
+
+  // Optional: session-hygiene plugin (tool-call counting for compaction
+  // suggestions + console.log check after edits).
+  // Uncomment to enable. See plugins/everything-hooks/README.md.
+  // "plugins": [
+  //   { "package": "./plugins/everything-hooks", "options": { "compactThreshold": 50 } }
+  // ],
+
+  // MCP servers (all disabled by default; enable per project).
+  // ALL ship disabled: enable fewer than 10 per project (context budget).
+  // Local servers need the package on PATH via npx/bunx; prefer pinned versions.
+  // Remote servers use OAuth by default: run /mcps and sign in after enabling.
+  "mcp": {
+    "servers": {
+      "github": {
+        "type": "local",
+        "command": ["npx", "-y", "@modelcontextprotocol/server-github"],
+        "environment": { "GITHUB_PERSONAL_ACCESS_TOKEN": "{env:GITHUB_PERSONAL_ACCESS_TOKEN}" },
+        "disabled": true
+      },
+      "firecrawl": {
+        "type": "local",
+        "command": ["npx", "-y", "firecrawl-mcp"],
+        "environment": { "FIRECRAWL_API_KEY": "{env:FIRECRAWL_API_KEY}" },
+        "disabled": true
+      },
+      "supabase": {
+        "type": "local",
+        "command": ["npx", "-y", "@supabase/mcp-server-supabase@latest", "--project-ref=YOUR_PROJECT_REF"],
+        "disabled": true
+      },
+      "memory": {
+        "type": "local",
+        "command": ["npx", "-y", "@modelcontextprotocol/server-memory"],
+        "disabled": true
+      },
+      "sequential-thinking": {
+        "type": "local",
+        "command": ["npx", "-y", "@modelcontextprotocol/server-sequential-thinking"],
+        "disabled": true
+      },
+      "context7": {
+        "type": "local",
+        "command": ["npx", "-y", "@context7/mcp-server"],
+        "disabled": true
+      },
+      "magic": {
+        "type": "local",
+        "command": ["npx", "-y", "@magicuidesign/mcp@latest"],
+        "disabled": true
+      },
+      "railway": {
+        "type": "local",
+        "command": ["npx", "-y", "@railway/mcp-server"],
+        "disabled": true
+      },
+      "filesystem": {
+        "type": "local",
+        "command": ["npx", "-y", "@modelcontextprotocol/server-filesystem", "/path/to/your/projects"],
+        "disabled": true
+      },
+      "vercel": {
+        "type": "remote",
+        "url": "https://mcp.vercel.com",
+        "disabled": true
+      },
+      "cloudflare-docs": {
+        "type": "remote",
+        "url": "https://docs.mcp.cloudflare.com/mcp",
+        "disabled": true
+      },
+      "cloudflare-workers-builds": {
+        "type": "remote",
+        "url": "https://builds.mcp.cloudflare.com/mcp",
+        "disabled": true
+      },
+      "cloudflare-workers-bindings": {
+        "type": "remote",
+        "url": "https://bindings.mcp.cloudflare.com/mcp",
+        "disabled": true
+      },
+      "cloudflare-observability": {
+        "type": "remote",
+        "url": "https://observability.mcp.cloudflare.com/mcp",
+        "disabled": true
+      },
+      "clickhouse": {
+        "type": "remote",
+        "url": "https://mcp.clickhouse.cloud/mcp",
+        "disabled": true
+      }
+    }
+  }
+}

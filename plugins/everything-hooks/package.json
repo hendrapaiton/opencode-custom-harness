@@ -1,0 +1,12 @@
+{
+  "name": "everything-opencode-hooks",
+  "version": "1.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": ["index.js"],
+  "dependencies": {
+    "@opencode/plugin": "^1.0.0"
+  }
+}

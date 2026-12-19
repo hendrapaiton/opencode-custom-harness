@@ -1,0 +1,5 @@
+node_modules/
+.opencode/sessions/
+.opencode/checkpoints.log
+.opencode/evals/
+.DS_Store
